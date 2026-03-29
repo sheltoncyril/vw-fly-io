@@ -1,0 +1,20 @@
+app = "vw-fly-io"
+primary_region = "lhr"
+
+[build]
+  image = "vaultwarden/server:latest"
+
+[env]
+  SIGNUPS_ALLOWED = "false"
+
+[mounts]
+  source = "vw_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 80
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
